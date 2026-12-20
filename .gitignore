@@ -1,0 +1,26 @@
+# MATLAB : sauvegardes automatiques et fichiers temporaires
+*.asv
+*.m~
+*.autosave
+*.mlx.autosave
+
+# MATLAB : code compilé / généré
+*.mex*
+*.p
+codegen/
+slprj/
+*.slxc
+sccprj/
+
+# Données de session (à versionner explicitement si besoin)
+*.mat
+octave-workspace
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeurs
+.vscode/
+.idea/
