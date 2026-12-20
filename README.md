@@ -1,15 +1,33 @@
 # Modélisation de surfaces et volumes (MATLAB)
 
+[![Licence : MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+![MATLAB R2017a+](https://img.shields.io/badge/MATLAB-R2017a%2B-orange.svg)
+
 Trois surfaces 3D tracées sous MATLAB : une **chips Pringles** (paraboloïde hyperbolique), une **pomme** (surface de révolution paramétrique) et une **sphère** (coordonnées sphériques).
 
-Le dépôt garde les scripts d'origine dans [`avant/`](avant/) et leurs versions corrigées dans [`apres/`](apres/), pour pouvoir comparer les deux.
+| Pringles | Pomme | Sphère |
+|---|---|---|
+| ![Pringles](docs/images/apres_PringlesForm.png) | ![Pomme](docs/images/apres_AppleForm.png) | ![Sphère](docs/images/apres_SphereForm.png) |
+
+Le code se trouve dans [`src/`](src/). Les scripts d'origine sont archivés dans [`archive/original/`](archive/original/), et la section [Avant / après](#avant--après) détaille ce qui a été corrigé.
+
+## Installation
+
+```bash
+git clone https://github.com/iron-lungs/modelisation-surfaces-volumes.git
+```
+
+Dans MATLAB, à la racine du dépôt :
+
+```matlab
+addpath src
+```
+
+Testé avec MATLAB R2017a. Aucune toolbox n'est nécessaire.
 
 ## Utilisation
 
-Depuis la racine du projet, dans MATLAB :
-
 ```matlab
-addpath apres
 
 PringlesForm                 % selle z = x²/2 - y²/2 sur le disque unité
 PringlesForm(1, 3, 1, 40)    % autres courbures, maillage plus fin
@@ -23,11 +41,13 @@ SphereForm(2, [1 0 0], 40)   % rayon 2, centrée en (1, 0, 0)
 [X, Y, Z] = SphereForm(2);   % récupérer les matrices sans tracer
 ```
 
-Chaque fonction a une aide intégrée : `help PringlesForm`, `help AppleForm`, `help SphereForm`.
+Chaque fonction a une aide intégrée : `help PringlesForm`, `help AppleForm`, `help SphereForm`. `help src` liste les trois fonctions.
 
-Pour régénérer les images de ce README : `generer_figures`.
-
-Testé avec MATLAB R2017a. Aucune toolbox n'est nécessaire.
+| Commande (depuis la racine) | Rôle |
+|---|---|
+| `run('examples/demo.m')` | démonstration de toutes les surfaces |
+| `results = runtests('tests')` | tests unitaires (orientation, rayon, surface fermée, validation des entrées, tracé) |
+| `addpath tools`, puis `generer_figures` | régénère les images de `docs/images/` |
 
 ## Avant / après
 
@@ -105,10 +125,16 @@ Testé avec MATLAB R2017a. Aucune toolbox n'est nécessaire.
 ## Structure
 
 ```
-avant/              scripts d'origine, inchangés
-apres/              versions améliorées (fonctions)
-docs/images/        captures avant / après
-generer_figures.m   régénère toutes les captures
+src/                  fonctions PringlesForm, AppleForm, SphereForm (+ Contents.m)
+examples/demo.m       démonstration
+tests/testSurfaces.m  tests unitaires (matlab.unittest)
+tools/                generer_figures.m : régénère les captures
+docs/images/          captures avant / après
+archive/original/     scripts d'origine, volontairement non corrigés
 ```
 
 L'historique git garde aussi l'état initial : le premier commit contient les scripts d'origine.
+
+## Licence
+
+Distribué sous licence [MIT](LICENSE).

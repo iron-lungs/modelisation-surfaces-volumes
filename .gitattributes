@@ -1,0 +1,9 @@
+# Fins de ligne normalisées dans le dépôt
+* text=auto
+*.png binary
+
+# GitHub Linguist : les fichiers .m sont du MATLAB (pas de l'Objective-C)
+*.m linguist-language=MATLAB
+
+# Les scripts d'origine ne comptent pas dans les statistiques de langage
+archive/** linguist-documentation
