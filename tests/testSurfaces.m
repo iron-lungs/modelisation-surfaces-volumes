@@ -89,3 +89,55 @@ function testTraceSansSortie(testCase)
                     func2str(fonctions{k}));
     end
 end
+
+%% Faits enseignés dans cours/ --------------------------------------------
+
+function testBoucleOrigineCalculeLaTransposee(testCase)
+    % Leçon 1 : z(k, j) avec x(k) en ligne = transposée de la version meshgrid.
+    x = linspace(-3, 3, 7); y = linspace(-2, 5, 5);
+    zBoucle = zeros(numel(x), numel(y));
+    for k = 1:numel(x)
+        for j = 1:numel(y)
+            zBoucle(k, j) = x(k)^2/2 - y(j)^2/2;
+        end
+    end
+    [X, Y] = meshgrid(x, y);
+    verifyEqual(testCase, zBoucle, (X.^2/2 - Y.^2/2).', 'AbsTol', 1e-12);
+end
+
+function testCourbeVivianiSurLaSphere(testCase)
+    % Leçon 3 : un seul paramètre (theta = psy) donne une courbe sur la sphère.
+    r = 2; t = linspace(0, 20*pi, 5000);
+    x = r * cos(t) .* sin(t); y = r * sin(t) .* sin(t); z = r * cos(t);
+    verifyEqual(testCase, x.^2 + y.^2 + z.^2, r^2 * ones(size(t)), 'AbsTol', 1e-12);
+    % ... et sur le cylindre x^2 + (y - r/2)^2 = (r/2)^2 : courbe de Viviani.
+    verifyEqual(testCase, x.^2 + (y - r/2).^2, (r/2)^2 * ones(size(t)), 'AbsTol', 1e-12);
+end
+
+function testTexteAccents(testCase)
+    racine = fileparts(fileparts(mfilename('fullpath')));
+    ancien = addpath(fullfile(racine, 'cours'));
+    addTeardown(testCase, @path, ancien);
+    s = texte('é');
+    verifyEqual(testCase, double(s), 233);
+    c = texte({'à', 'è'});
+    verifyEqual(testCase, double([c{:}]), [224 232]);
+end
+
+function testLeconsSExecutent(testCase)
+    racine = fileparts(fileparts(mfilename('fullpath')));
+    lecons = dir(fullfile(racine, 'cours', 'lecon*.m'));
+    verifyEqual(testCase, numel(lecons), 4);
+    for k = 1:numel(lecons)
+        script = fullfile(racine, 'cours', lecons(k).name);
+        verifyWarningFree(testCase, @() executerLecon(script), lecons(k).name);
+        figs = findall(0, 'Type', 'figure', '-regexp', 'Tag', '^lecon');
+        verifyNotEmpty(testCase, figs, lecons(k).name);
+        close(figs);
+    end
+end
+
+function executerLecon(script) %#ok<INUSD> utilisé dans la chaîne d'evalc
+    % Espace de travail isolé pour les variables de la leçon.
+    evalc('run(script)');   % evalc : n'affiche pas les fprintf des leçons
+end
